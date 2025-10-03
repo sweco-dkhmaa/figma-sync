@@ -14,6 +14,7 @@ import {
     wrapInDataDirective,
     wrapInRootDirective
 } from "./utils.ts";
+import { CssVariable } from "./domain/cssVariable.ts";
 
 const tailwindPath = path.resolve(process.cwd(), process.env.TAILWIND_OUTPUT_DIR);
 
@@ -226,7 +227,11 @@ const ignoredNamespaces: (string | RegExp)[] = ["--unit", /^--spacing-[\w]+-[\d]
         collectionName: "Spacing",
         variableModifier: [numericToUnitModifier("px")]
     });
-    tailwindTheme.addVariables(spacing);
+    tailwindTheme.addVariables([
+        ...spacing,
+        new CssVariable({name: [TailwindNamespace.spacing, "0"].join("-"), value: "16px"})
+    ]);
+    
 
     const prettierconfig = await getPrettierConfig();
 
