@@ -229,7 +229,7 @@ const ignoredNamespaces: (string | RegExp)[] = ["--unit", /^--spacing-[\w]+-[\d]
     });
     tailwindTheme.addVariables([
         ...spacing,
-        new CssVariable({name: [TailwindNamespace.spacing, "0"].join("-"), value: "16px"})
+        new CssVariable({name: [TailwindNamespace.spacing, "0"].join("-"), value: "0px"})
     ]);
     
 
@@ -244,11 +244,9 @@ const ignoredNamespaces: (string | RegExp)[] = ["--unit", /^--spacing-[\w]+-[\d]
                 parser: "css"
             }
         );
-        await fs.writeFile(
-            path.resolve(tailwindPath, "./missing-variables.css"),
-            missingVariables,
-            "utf-8"
-        );
+        const missingVariablesPath = path.resolve(tailwindPath, "./missing-variables.css");
+        await fs.mkdir(path.dirname(missingVariablesPath), { recursive: true });
+        await fs.writeFile(missingVariablesPath, missingVariables, "utf-8");
     }
 
     const content: Record<string, string> = {
